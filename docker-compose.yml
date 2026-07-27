@@ -1,0 +1,25 @@
+services:
+  pritunl:
+    image: jippi/docker-pritunl:latest
+    container_name: pritunl
+    restart: unless-stopped
+
+    ports:
+      - "8443:8443"
+      - "1194:1194/udp"
+
+    environment:
+      - MONGODB_URI=mongodb+srv://pritunl-biznet:QNZSYthkdt7tMLn7@cluster-1.rji6v6s.mongodb.net/pritunl-biznet
+
+    cap_add:
+      - NET_ADMIN
+
+    devices:
+      - /dev/net/tun
+
+    volumes:
+      - pritunl-data:/var/lib/pritunl
+
+volumes:
+  pritunl-data:
+
